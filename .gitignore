@@ -1,0 +1,28 @@
+# Python / backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+logs/
+**/logs/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# DB/data caches
+*.db
+*.sqlite3
+backend/chroma/
+**/.chroma/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+/* Tailwind v4: single import */
+@import "tailwindcss";
+
+:root { color-scheme: light dark; }
+html { @apply bg-neutral-950 text-neutral-50; }
+
+/* Your custom base styles go in a layer */
+@layer base {
+  :root { color-scheme: light dark; }
+  html { @apply bg-neutral-950 text-neutral-50 antialiased; }
+}
+
+/* Optional light theme override */
+@media (prefers-color-scheme: light) {
+  @layer base {
+    html { @apply bg-white text-neutral-900; }
+  }
+}

@@ -1,0 +1,65 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Logs
+backend/logs/
+*.log
+
+# Local environment
+.env
+.env.*
+
+# Local databases / caches
+*.sqlite3
+schema_store/
+*.bin
+# --- Python (backend)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.env
+.env.*
+*.log
+logs/
+**/logs/
+.mypy_cache/
+.pytest_cache/
+
+# DB/data caches
+*.db
+*.sqlite3
+backend/chroma/
+**/.chroma/
+
+# --- Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+/Users/jayendragopal/nano-kernel 
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Legacy folder (optional)
+chat_app_backend-remove/
+
+# Virtual environment
+venv/
+

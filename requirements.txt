@@ -1,0 +1,7 @@
+Flask
+requests
+chromadb
+sqlalchemy
+python-dotenv
+
+openai
