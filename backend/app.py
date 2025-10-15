@@ -1,3 +1,7 @@
+import os, sys
+print("CWD:", os.getcwd())
+print("Has backend/rag_engine?", os.path.isdir(os.path.join(os.getcwd(), "backend", "rag_engine")))
+print("sys.path[0:3]:", sys.path[0:3])
 import os
 import json
 import pyodbc
@@ -8,12 +12,29 @@ from rag_engine.sql_schema_rag import schema_collection
 from dotenv import load_dotenv
 from rag_engine.sql_schema_rag import ingest_schema, get_relevant_schema 
 from flask_cors import CORS
+# BEFORE (this is what was crashing)
+# from rag_engine.sql_schema_rag import schema_collection
+
+# AFTER
+from .rag_engine.sql_schema_rag import schema_collection
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"  # Suppress Hugging Face parallelism warnings
 
 # Logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s - %(message)s")
 
+# Good (package-relative):
+from .rag_engine.sql_schema_rag import (
+    schema_collection,
+    ingest_schema,
+    get_relevant_schema,
+)
+
+# Optional fallback if you sometimes run differently:
+try:
+    from .rag_engine.sql_schema_rag import schema_collection, ingest_schema, get_relevant_schema
+except ImportError:
+    from rag_engine.sql_schema_rag import schema_collection, ingest_schema, get_relevant_schema
 
 env_path = os.getenv('ENV_PATH', './.env')
 if os.path.exists(env_path):
