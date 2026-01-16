@@ -1,0 +1,242 @@
+[
+  {
+    "prompt": "List the first 5 consumers with their ID and type.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Simple SELECT with TOP and columns."
+  },
+  {
+    "prompt": "Show payments greater than 1000 from the last 30 days.",
+    "target_tables": ["Billing", "TMPaymentMode"],
+    "description": "Filtering numeric values and date ranges."
+  },
+  {
+    "prompt": "How many meters exist per substation?",
+    "target_tables": ["Network", "TMSubstation", "TMMeter"],
+    "description": "Aggregation with GROUP BY and joins."
+  },
+  {
+    "prompt": "Show all consumers who are of type 'Residential'.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Filtering with WHERE clause."
+  },
+  {
+    "prompt": "List the latest 5 messages sent to consumers.",
+    "target_tables": ["Message", "TMMessageSender"],
+    "description": "Simple SELECT with ORDER BY and limit."
+  },
+  {
+    "prompt": "Show total amount billed per consumer in the last month.",
+    "target_tables": ["Billing", "TTBillAdjustments", "AuditConsumer"],
+    "description": "Aggregation with SUM and JOIN."
+  },
+  {
+    "prompt": "List consumers along with their last 5 payments.",
+    "target_tables": ["AuditConsumer", "Billing", "TMPaymentMode"],
+    "description": "JOIN with ordering and limit."
+  },
+  {
+    "prompt": "Show meters that reported errors in the last 7 days along with the substation.",
+    "target_tables": ["Network", "TTEODParseStatus", "TMSubstation"],
+    "description": "Filtering, JOIN, date range."
+  },
+  {
+    "prompt": "Get all billing adjustments for consumers with type 'Commercial'.",
+    "target_tables": ["Billing", "TTBillAdjustments", "AuditConsumer"],
+    "description": "Filtering and JOIN for RAG simulation."
+  },
+  {
+    "prompt": "Count the number of consumers per type.",
+    "target_tables": ["AuditConsumer"],
+    "description": "GROUP BY aggregation."
+  },
+  {
+    "prompt": "List all tariffs along with their tariff type name.",
+    "target_tables": ["AuditBilling", "TMTariff", "TMTariffType"],
+    "description": "JOIN query across tariff tables."
+  },
+  {
+    "prompt": "Show the 10 consumers who logged in most recently.",
+    "target_tables": ["AuditConsumer", "TTLoginDetails"],
+    "description": "Ordering and limit."
+  },
+  {
+    "prompt": "List top 5 payments in descending order by amount.",
+    "target_tables": ["Billing", "TMPaymentMode"],
+    "description": "Ordering by numeric field with limit."
+  },
+  {
+    "prompt": "Find all consumers with outstanding bills above 500 and list their last 3 messages.",
+    "target_tables": ["Billing", "TTBillAdjustments", "Message", "TMMessageSender", "AuditConsumer"],
+    "description": "Complex multi-table filtering and joins (RAG test)."
+  },
+  {
+    "prompt": "Show all meters in substation 'Alpha' along with their last reading.",
+    "target_tables": ["Network", "TMMeter", "TMSubstation", "TTMeterRegData"],
+    "description": "JOIN and filter by substation name."
+  },
+  {
+    "prompt": "List all consumers who have not paid in the last 90 days.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "Filtering for missing payments over time."
+  },
+  {
+    "prompt": "Show messages sent to consumer ID 12345.",
+    "target_tables": ["Message", "TMMessageSender"],
+    "description": "Filtering by specific consumer ID."
+  },
+  {
+    "prompt": "Get all meter readings above 5000 for the last 24 hours.",
+    "target_tables": ["Network", "TTMeterRegData"],
+    "description": "Numeric filtering with date range."
+  },
+  {
+    "prompt": "Count meters reporting errors per substation.",
+    "target_tables": ["Network", "TTEODParseStatus", "TMSubstation"],
+    "description": "Aggregation and join."
+  },
+  {
+    "prompt": "List the last 5 billing adjustments per consumer.",
+    "target_tables": ["Billing", "TTBillAdjustments", "AuditConsumer"],
+    "description": "JOIN with ordering and limit per consumer."
+  },
+  {
+    "prompt": "Show all consumers who are of type 'Industrial' or 'Commercial'.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Filtering with multiple conditions."
+  },
+  {
+    "prompt": "Get all substation meters with power readings above 10000.",
+    "target_tables": ["Network", "TMMeter", "TTMeterPowerData", "TMSubstation"],
+    "description": "Filtering numeric fields with join."
+  },
+  {
+    "prompt": "Show all failed messages in the last 7 days.",
+    "target_tables": ["Message", "TTMailRqst", "TTSMSRequest"],
+    "description": "Filtering on error/failure status with date."
+  },
+  {
+    "prompt": "List all consumers and their types along with the last billing amount.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "JOIN multiple tables with aggregation."
+  },
+  {
+    "prompt": "Count messages sent per message type in the last month.",
+    "target_tables": ["Message", "TTMessageType"],
+    "description": "Aggregation with JOIN."
+  },
+  {
+    "prompt": "Show all consumers who have both Residential and Commercial accounts.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Filtering for multiple types (complex WHERE)."
+  },
+  {
+    "prompt": "Get the last 10 meter readings for meter ID 6789.",
+    "target_tables": ["Network", "TMMeter", "TTMeterRegData"],
+    "description": "Ordering and limit per specific meter."
+  },
+  {
+    "prompt": "List consumers with overdue bills and the number of overdue days.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "Filtering with date arithmetic."
+  },
+  {
+    "prompt": "Show all consumers with at least 3 payments in the last month.",
+    "target_tables": ["AuditConsumer", "Billing", "TMPaymentMode"],
+    "description": "Aggregation with HAVING clause."
+  },
+  {
+    "prompt": "List meters reporting hourly discarded data in the past week.",
+    "target_tables": ["Network", "TTHourlyDiscardedData", "TMMeter"],
+    "description": "Filtering based on discarded readings."
+  },
+  {
+    "prompt": "Show all consumers and the total amount billed per type.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "GROUP BY with SUM."
+  },
+  {
+    "prompt": "List the last 5 system errors in meters per substation.",
+    "target_tables": ["Network", "TTEODParseStatus", "TMSubstation"],
+    "description": "JOIN, filtering and limit."
+  },
+  {
+    "prompt": "Show top 5 consumers by total billing amount.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "Ordering by aggregate SUM."
+  },
+  {
+    "prompt": "List all messages sent via SMS and Email in the last 24 hours.",
+    "target_tables": ["Message", "TTSMSRequest", "TTMailRequest"],
+    "description": "Filtering multiple message channels."
+  },
+  {
+    "prompt": "Get all meters that have not reported data in the last 48 hours.",
+    "target_tables": ["Network", "TMMeter", "TTMeterRegData"],
+    "description": "Filtering missing or null readings."
+  },
+  {
+    "prompt": "Show the last 5 failed mail requests for consumer ID 1001.",
+    "target_tables": ["Message", "TTMailRqst", "AuditConsumer"],
+    "description": "Filtering, join, and limit for a specific consumer."
+  },
+  {
+    "prompt": "Count the number of consumers per branch.",
+    "target_tables": ["Setup", "TMBranch", "AuditConsumer"],
+    "description": "Aggregation per branch with JOIN."
+  },
+  {
+    "prompt": "List all meters and their associated transformer.",
+    "target_tables": ["Network", "TMMeter", "TMTransformer"],
+    "description": "JOIN tables to show relationship."
+  },
+  {
+    "prompt": "Get all messages with keyword 'payment failure'.",
+    "target_tables": ["Message", "TTMailRqst", "TTSMSRequest"],
+    "description": "Text search filtering."
+  },
+  {
+    "prompt": "Show top 5 consumers by number of messages sent.",
+    "target_tables": ["AuditConsumer", "Message", "TMMessageSender"],
+    "description": "Aggregation + ORDER BY."
+  },
+  {
+    "prompt": "List all billing adjustments along with consumer type.",
+    "target_tables": ["Billing", "TTBillAdjustments", "AuditConsumer"],
+    "description": "JOIN and multi-table filtering."
+  },
+  {
+    "prompt": "Show all meters and the number of discarded readings per day.",
+    "target_tables": ["Network", "TTHourlyDiscardedData", "TMMeter"],
+    "description": "Aggregation for discarded readings."
+  },
+  {
+    "prompt": "List all consumers with last login date and total bills.",
+    "target_tables": ["AuditConsumer", "TTLoginDetails", "Billing"],
+    "description": "JOIN across login and billing tables."
+  },
+  {
+    "prompt": "Show all consumers who have messages but no payments.",
+    "target_tables": ["AuditConsumer", "Message", "Billing"],
+    "description": "RAG-style query: multi-table negative filtering."
+  },
+  {
+    "prompt": "Get all failed meter readings in substation 'Beta'.",
+    "target_tables": ["Network", "TTMeterRegDiscardedData", "TMSubstation"],
+    "description": "Filtering and join for a specific substation."
+  },
+  {
+    "prompt": "List all consumers with multiple account types.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Filtering for multiple types (complex WHERE)."
+  },
+  {
+    "prompt": "Count number of messages per consumer in the last week.",
+    "target_tables": ["Message", "AuditConsumer", "TMMessageSender"],
+    "description": "Aggregation per consumer."
+  },
+  {
+    "prompt": "Show all consumers and the last 3 billing adjustments.",
+    "target_tables": ["AuditConsumer", "Billing", "TTBillAdjustments"],
+    "description": "JOIN with limit per consumer."
+  }
+]

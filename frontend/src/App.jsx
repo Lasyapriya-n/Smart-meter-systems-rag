@@ -6,10 +6,21 @@ import { chat } from "./api";
 /* ---------- helpers ---------- */
 function extractTables(resp) {
   if (Array.isArray(resp?.tables) && resp.tables.length) return resp.tables;
-  if (Array.isArray(resp?.expected_tables) && resp.expected_tables.length) return resp.expected_tables;
+  if (Array.isArray(resp?.expected_tables) && resp.expected_tables.length)
+    return resp.expected_tables;
   const sql = resp?.sql_executed || "";
-  const matches = [...sql.matchAll(/\b(?:from|join)\s+([A-Za-z0-9_]+\.[A-Za-z0-9_]+)/gi)].map((m) => m[1]);
+  const matches = [...sql.matchAll(/\b(?:from|join)\s+([A-Za-z0-9_]+\.[A-Za-z0-9_]+)/gi)].map(
+    (m) => m[1]
+  );
   return [...new Set(matches)];
+}
+
+// pull next-actions if backend sends them; otherwise keep a good default
+function extractNextActions(resp, fallback) {
+  if (Array.isArray(resp?.next_actions) && resp.next_actions.length) {
+    return resp.next_actions.slice(0, 6);
+  }
+  return fallback;
 }
 
 function Spinner({ className = "size-4" }) {
@@ -28,6 +39,14 @@ export default function App() {
   const [tables, setTables] = useState([]);
   const [error, setError] = useState("");
 
+  // ✅ Next Best Action – dynamic
+  const [nextActions, setNextActions] = useState([]);
+  const defaultNextActions = [
+    "Export results as CSV",
+    "Open consumer in CRM",
+    "Create follow-up query",
+  ];
+
   const trimmed = useMemo(() => prompt.trim(), [prompt]);
 
   useEffect(() => {
@@ -43,12 +62,14 @@ export default function App() {
     setLoading(true);
     setAnswer("");
     setTables([]);
+    setNextActions([]);
     setError("");
 
     try {
       const resp = await chat(trimmed);
       setAnswer(resp?.answer ?? "No answer returned.");
       setTables(extractTables(resp));
+      setNextActions(extractNextActions(resp, defaultNextActions));
     } catch (err) {
       const msg = err?.message || "Request failed";
       setError(msg);
@@ -72,8 +93,6 @@ export default function App() {
     <main className="min-h-dvh relative">
       <Toaster position="top-right" />
 
-      
-
       {/* big background blobs */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute -top-24 -left-24 h-[44rem] w-[44rem] rounded-full bg-gradient-to-br from-emerald-500/25 via-sky-500/10 to-fuchsia-500/25 blur-3xl" />
@@ -91,14 +110,15 @@ export default function App() {
               Ask a question. Get a concise answer with data and expected tables.
             </p>
           </div>
-          
         </div>
       </header>
 
       <section className="max-w-6xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-[430px_1fr]">
         {/* Prompt Card */}
         <div className="rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl p-4 md:sticky md:top-6 h-fit shadow-xl ring-1 ring-white/10">
-          <h2 id="prompt-label" className="font-semibold mb-3 text-white">Prompt</h2>
+          <h2 id="prompt-label" className="font-semibold mb-3 text-white">
+            Prompt
+          </h2>
           <form onSubmit={onSubmit} className="grid gap-3">
             <textarea
               aria-labelledby="prompt-label"
@@ -125,7 +145,8 @@ export default function App() {
                 {loading ? "Running…" : "Send"}
               </button>
               <span className="text-xs text-white/70">
-                Tip: keep prompts specific, e.g. “Show the last 10 payments over 1000 in the past 30 days”.
+                Tip: keep prompts specific, e.g. “Show the last 10 payments over 1000 in the past 30
+                days”.
               </span>
             </div>
           </form>
@@ -147,12 +168,19 @@ export default function App() {
             </div>
 
             {error && (
-              <div role="alert" className="mt-3 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-red-200">
+              <div
+                role="alert"
+                className="mt-3 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-red-200"
+              >
                 {error}
               </div>
             )}
 
-            <section aria-live="polite" aria-busy={loading ? "true" : "false"} className="mt-3">
+            <section
+              aria-live="polite"
+              aria-busy={loading ? "true" : "false"}
+              className="mt-3"
+            >
               {loading ? (
                 <div className="h-28 animate-pulse rounded-xl bg-white/10" />
               ) : answer ? (
@@ -186,19 +214,23 @@ export default function App() {
             )}
           </div>
 
-          {/* Next Best Action */}
+          {/* Next Best Action — dynamic */}
           <div className="rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl p-4 shadow-xl ring-1 ring-white/10">
             <h3 className="font-semibold mb-2 text-white">Next Best Action</h3>
-            <ul className="list-disc pl-5 space-y-1 text-white/90">
-              <li>Export results as CSV</li>
-              <li>Open consumer in CRM</li>
-              <li>Create follow-up query</li>
-            </ul>
+            {loading ? (
+              <div className="h-16 animate-pulse rounded-xl bg-white/10" />
+            ) : nextActions.length ? (
+              <ul className="list-disc pl-5 space-y-1 text-white/90">
+                {nextActions.map((item, i) => (
+                  <li key={`${item}-${i}`}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-white/70">None suggested.</p>
+            )}
           </div>
         </div>
       </section>
-
-      
     </main>
   );
 }

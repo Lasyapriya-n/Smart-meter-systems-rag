@@ -1,0 +1,12 @@
+[
+  {
+    "prompt": "List the first 5 consumers with their ID and type.",
+    "target_tables": ["AuditConsumer"],
+    "description": "Simple SELECT with TOP and columns."
+  },
+  {
+    "prompt": "Show payments greater than 1000 from the last 30 days.",
+    "target_tables": ["Billing", "TMPaymentMode"],
+    "description": "Filtering numeric values and date ranges."
+  }
+]
